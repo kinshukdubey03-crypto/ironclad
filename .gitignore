@@ -1,0 +1,47 @@
+# Secrets and credentials
+.env
+.env.*
+api_token
+restic-pass*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.venv-ci/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+playwright-report/
+test-results/
+frontend/test-results/
+
+# Runtime data (never commit)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.tools/
+.demo/
+*.log
+*.jsonl
+!docs/openapi.json
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
