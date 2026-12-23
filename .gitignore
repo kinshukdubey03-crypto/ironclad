@@ -45,3 +45,6 @@ frontend/test-results/
 .idea/
 .vscode/
 .DS_Store
+
+# Release build output
+dist-artifacts/
