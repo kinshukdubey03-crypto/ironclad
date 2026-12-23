@@ -58,6 +58,9 @@ available, systemd user bus running.
 
 - CI run 51285872220: secret scan, backend 3.11 and 3.12, frontend and container
   build all succeeded. History scan is part of the workflow.
+- Installer tested with an isolated HOME and `NO_START=1`: venv, wheel install,
+  dashboard copy, token `0600`, unit written, `ironclad --version` and `doctor`
+  both succeeded.
 - Release artifacts: `ironclad_backup-1.0.0-py3-none-any.whl` and `.tar.gz`,
   wheel includes the built dashboard under `ironclad/webui`.
 

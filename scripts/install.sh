@@ -74,7 +74,7 @@ fi
 ln -sf "$VENV/bin/ironclad" "$BIN/ironclad"
 echo "CLI installed at $BIN/ironclad"
 
-if [ ! -x "${RESTIC_BIN:-}" ] && ! command -v restic >/dev/null 2>&1; then
+if [ ! -x "${RESTIC_BIN:-}" ] && ! command -v restic >/dev/null 2>&1 && [ ! -x "$ROOT/.tools/restic" ]; then
   echo "WARNING: restic is not installed. IRONCLAD will report CRITICAL until it is."
   echo "         Install restic 0.20.0+ and set IRONCLAD_RESTIC_BIN if it is not on PATH."
 fi
