@@ -198,7 +198,8 @@ class RetentionService:
                 "Set allow_zero_keep and confirm to override."
             )
         repo, job, tag = self._context(repo_id, job_id)
-        assert job is not None
+        if job is None:
+            raise RetentionError("retention requires a job")
         payload = {
             "repository_id": repo_id,
             "job_id": job_id,

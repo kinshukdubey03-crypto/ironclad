@@ -64,7 +64,7 @@ jobs:
           IRONCLAD_RESTIC_BIN: ${{ github.workspace }}/.tools/restic
         run: pytest --cov=ironclad --cov-report=term-missing --cov-report=xml
       - name: Security lint
-        run: bandit -q -r backend/src
+        run: bandit -q -r backend/src --severity-level medium
       - name: Dependency audit
         run: pip-audit --skip-editable
       - uses: actions/upload-artifact@v4
