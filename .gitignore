@@ -45,6 +45,3 @@ frontend/test-results/
 .idea/
 .vscode/
 .DS_Store
-
-# Built dashboard copied into the package by installers and CI
-backend/src/ironclad/webui/

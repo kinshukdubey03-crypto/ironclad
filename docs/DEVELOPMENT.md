@@ -41,6 +41,10 @@ python -m http.server # not needed; the API serves the built dashboard
 (cd frontend && node scripts/screenshots.mjs)
 ```
 
+`backend/src/ironclad/webui` is the built dashboard copied into the package so a
+wheel ships a working UI. Rebuild it with `npm run build` and copy `dist` there;
+the release artifact is intentionally committed.
+
 ## Layout
 
 ```

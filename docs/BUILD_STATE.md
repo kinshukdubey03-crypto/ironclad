@@ -54,7 +54,12 @@ available, systemd user bus running.
 - [x] Phase 11 — Documentation and screenshots
   - README and nine guides, SECURITY.md, CHANGELOG
   - 12 screenshots captured from a seeded instance
-- [ ] Phase 12 — Publish, CI watch, release
+- [x] Phase 12 — Publish, CI watch, release
+
+- CI run 51285872220: secret scan, backend 3.11 and 3.12, frontend and container
+  build all succeeded. History scan is part of the workflow.
+- Release artifacts: `ironclad_backup-1.0.0-py3-none-any.whl` and `.tar.gz`,
+  wheel includes the built dashboard under `ironclad/webui`.
 
 ## Evidence highlights
 
