@@ -43,12 +43,12 @@ jobs:
       - name: Install restic 0.20.0
         run: |
           mkdir -p .tools
-          curl -fsSL -o /tmp/restic.bz2 \
+          curl -fsSL -o /tmp/restic_0.20.0_linux_amd64.bz2 \
             https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2
           curl -fsSL -o /tmp/SHA256SUMS \
             https://github.com/restic/restic/releases/download/v0.20.0/SHA256SUMS
           (cd /tmp && grep 'restic_0.20.0_linux_amd64.bz2' SHA256SUMS > restic.sha && sha256sum -c restic.sha)
-          bunzip2 -c /tmp/restic.bz2 > .tools/restic
+          bunzip2 -c /tmp/restic_0.20.0_linux_amd64.bz2 > .tools/restic
           chmod 0755 .tools/restic
           .tools/restic version
       - name: Install package
