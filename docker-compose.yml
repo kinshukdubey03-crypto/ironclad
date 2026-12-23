@@ -1,0 +1,44 @@
+services:
+  ironclad:
+    build:
+      context: .
+      args:
+        RESTIC_VERSION: "0.20.0"
+    image: ironclad:1.0.0
+    container_name: ironclad
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8742:8742"
+    environment:
+      # The container binds 0.0.0.0 inside its own network namespace. The host
+      # publishes the port on loopback only. Change the port mapping with care.
+      IRONCLAD_HOST: "0.0.0.0"
+      IRONCLAD_ALLOW_REMOTE_BIND: "true"
+      IRONCLAD_LOG_LEVEL: "INFO"
+    volumes:
+      - ironclad-config:/config
+      - ironclad-data:/data
+      - ./backups:/backups
+      - ./secrets:/secrets:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /run/ironclad
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8742/api/v1/health/live', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  ironclad-config:
+  ironclad-data:

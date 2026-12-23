@@ -13,19 +13,19 @@ zero exit code alone. Never fabricate metrics, progress, health, or RPO/RTO.
 ```bash
 # Backend
 .venv/bin/ruff check backend/src backend/tests scripts
-.venv/bin/ruff format --check backend/src backend/tests
-.venv/bin/mypy backend/src
+.venv/bin/mypy
 .venv/bin/pytest -q                    # unit + integration (real restic)
-.venv/bin/python scripts/check_secrets.py
-RESTIC_BIN=.tools/restic .venv/bin/pytest -q   # explicit restic path
+.venv/bin/python scripts/check_secrets.py --history
+IRONCLAD_RESTIC_BIN=$PWD/.tools/restic .venv/bin/pytest -q   # explicit restic path
 .venv/bin/python scripts/export_openapi.py --check
 
 # Frontend
 cd frontend && npm run lint && npm run typecheck && npm run test -- --run && npm run build
 ```
 
-`RESTIC_BIN` overrides restic discovery. Integration tests are skipped with a
-clear message when restic is absent — they are never silently mocked.
+`.tools/restic` is auto-discovered; `IRONCLAD_RESTIC_BIN` overrides it. Integration
+tests are skipped with a clear message when restic is absent — they are never
+silently mocked.
 
 ## Architecture invariants
 
@@ -40,7 +40,7 @@ clear message when restic is absent — they are never silently mocked.
   `--group-by paths,tags` so retention cannot cross jobs.
 - Passwords are only referenced (`password_file`, `env_var`). Their values never
   enter SQLite, logs, audit rows, API responses, or argv. `password_command`
-  is server config only and rejected over HTTP.
+  credentials are not supported in v1.0.0 and are rejected everywhere.
 - Restore defaults to `--overwrite never`. `--delete` requires include/exclude.
 - Health must answer `UNKNOWN` when a fact cannot be measured.
 

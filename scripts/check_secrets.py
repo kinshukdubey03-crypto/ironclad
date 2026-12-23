@@ -124,9 +124,36 @@ def scan(paths: list[Path]) -> list[str]:
     return problems
 
 
+def scan_history() -> list[str]:
+    """Scan every added line in git history. Reports a commit, never the value."""
+    problems: list[str] = []
+    history = subprocess.run(
+        ["git", "log", "--all", "-p", "--no-color", "--format=commit %H"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        errors="ignore",
+    )
+    if history.returncode != 0:
+        return ["git history could not be read"]
+    commit = "unknown"
+    for line in history.stdout.splitlines():
+        if line.startswith("commit "):
+            commit = line.split(" ", 1)[1][:12]
+            continue
+        if not line.startswith("+") or line.startswith("+++"):
+            continue
+        for name, pattern in CONTENT_PATTERNS:
+            if pattern.search(line):
+                problems.append(f"history {commit}: possible {name}")
+                break
+    return problems
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--staged", action="store_true", help="scan only staged files")
+    parser.add_argument("--history", action="store_true", help="also scan every commit")
     parser.add_argument("paths", nargs="*")
     args = parser.parse_args(argv)
 
@@ -144,6 +171,8 @@ def main(argv: list[str] | None = None) -> int:
         targets = tracked_files()
 
     problems = scan(targets)
+    if args.history:
+        problems.extend(scan_history())
     if problems:
         print("Secret/artifact scan FAILED:", file=sys.stderr)
         for p in problems:
